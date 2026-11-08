@@ -22,16 +22,43 @@ MUMTAZ is being built to work without a required cloud account or central applic
 
 **v0.0.2 is an early desktop foundation.** It opens a native Slint window on Linux. The catalog, database, ratings, reviews, collections, and social features have not been implemented yet. See the [roadmap](docs/ROADMAP.md) for the current phase and next step.
 
+## Architecture
+
+```
+apps/desktop (Slint UI + executable)
+    └── future application core
+          └── future domain types
+```
+
+Key decisions at this stage:
+
+- **Rust workspace** with one desktop member (`apps/desktop`), no placeholder crates.
+- **Slint 1.18.1** (pinned for runtime and build-time compiler).
+- **Slint Winit backends** for X11 and Wayland, plus the **software renderer** — the default GPU renderer is intentionally not pulled in yet.
+- **No logger, no SQLite, no networking, no providers** yet. These are deferred until their implementation phase, and will sit behind a worker/repository boundary so the UI never issues SQL or provider requests directly.
+
 ## Build from source
 
-Requirements: Rust 1.92 or newer and the development libraries for an X11 or Wayland desktop session.
+### Requirements
 
-```sh
+- **Rust ≥ 1.92** (install with [rustup](https://rustup.rs/))
+- X11 or Wayland development libraries for your desktop session
+
+### Build and run
+
+```bash
+git clone https://github.com/MAKHMUDuz/MUMTAZ.git
+cd MUMTAZ
+
 cargo build --release -p mumtaz-desktop
 cargo run --release -p mumtaz-desktop
 ```
 
-The initial Linux build uses Slint with Winit and a software renderer. See [architecture](docs/ARCHITECTURE.md) and [performance notes](docs/PERFORMANCE.md).
+The initial Linux build uses Slint with Winit and a software renderer. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) for design notes.
+
+## Roadmap
+
+MUMTAZ is actively under development. The detailed project plan and upcoming work live in [ROADMAP.md](docs/ROADMAP.md).
 
 ## Türkçe kısa açıklama
 
@@ -42,3 +69,11 @@ MUMTAZ; film, dizi, kitap ve müzik arşivini, puanları, yorumları ve kişisel
 ## License
 
 MUMTAZ v0.0.2 and later are distributed under the **GNU General Public License v3.0 only** (`GPL-3.0-only`); later GPL versions are not included. The previously published v0.0.1 release retains its original MIT license. See [LICENSE](LICENSE).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) — good first issues are labelled and pull requests are welcome.
+
+---
+
+Developed by **Mahmudjon Murodov** · [github.com/MAKHMUDuz](https://github.com/MAKHMUDuz)
